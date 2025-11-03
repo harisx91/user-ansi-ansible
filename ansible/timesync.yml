@@ -1,0 +1,13 @@
+---
+- name: Timesync roles
+  hosts: all
+  vars: 
+    timesync_ntp_servers:
+      - hostname: 192.168.15.5
+        iburst: yes
+        state: enabled
+  roles:
+    - rhel-system-roles.timesync
+
+
+

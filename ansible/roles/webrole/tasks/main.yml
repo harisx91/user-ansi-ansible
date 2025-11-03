@@ -1,0 +1,42 @@
+---
+# tasks file for webrole
+
+- name: install httpd and firewalld
+  yum:
+    name: "{{ package_name }}"
+    state: present
+  notify: restart httpd
+
+
+- name: copy
+  copy:
+    src: /etc/httpd/conf/httpd.conf
+    dest: /tmp/httpd.conf 
+
+- name: change httpd listen port to 8090
+  lineinfile:
+    path: /etc/httpd/conf/httpd.conf
+    regex: '^Listen '
+    line: 'Listen 8090'
+  notify: add port to firewalld
+
+- name: start service
+  service:
+    name: "{{ item }}"
+    state: started
+    enabled: yes
+  loop: "{{ service_name }}"
+
+- name: Add firewall rules
+  firewalld:
+    service: "{{ item }}"
+    state: enabled
+    immediate: yes
+    permanent: yes
+    #zone: public
+  loop: "{{ rule }}"
+
+- name: copy files/index.html
+  copy:
+    src: files/index.html
+    dest: /var/www/html/index.html

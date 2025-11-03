@@ -1,0 +1,13 @@
+---
+# handlers file for webrole
+- name: add port to firewalld
+  firewalld:
+    port: 8090/tcp
+    state: enabled
+    immediate: true
+    permanent: true
+  
+- name: restart httpd
+  service:
+    name: httpd
+    state: restarted

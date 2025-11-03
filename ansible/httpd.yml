@@ -1,0 +1,5 @@
+---
+- name: Taske #55
+  hosts: webservers
+  roles:
+    - webrole

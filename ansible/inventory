@@ -1,0 +1,8 @@
+#Managed_node
+[webservers]
+myvm.linoop.local ansible_host=192.168.14.0
+
+#Control_node
+[dbservers]
+vm-haris-cn ansible_host=192.168.13.251
+

@@ -1,0 +1,11 @@
+---
+# vars file for webrole
+package_name:
+  - httpd
+  - firewalld
+service_name:
+  - httpd
+  - firewalld
+rule:
+  - http
+  - https

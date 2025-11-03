@@ -1,0 +1,9 @@
+---
+- name: System roles
+  hosts: all
+  vars: 
+    policy: targeted
+    mode: permissive
+  roles:
+    - roles/linux-system-roles.selinux
+

@@ -1,0 +1,46 @@
+---
+- name: Task #53
+  hosts: webservers
+  vars:
+    pkg_list:
+      - tree
+      - git
+  tasks:
+  - name: Install weget and chrony
+    yum: 
+      name: "{{ item }}"
+      state: present
+    loop:
+      - wget
+      - chrony
+
+  - name: start and enable service
+    service:
+      name: chronyd
+      state: started
+      enabled: yes
+
+  - name: Installing package using variables
+    yum:
+      name: "{{ pkg_list }}"
+      state: present
+
+  - name: Creating when condition only when OS family is RedHat
+    file:
+      path: /tmp/condition_pass
+      state: touch
+    when: ansible_os_family == "RedHat"
+
+  - name: Loop to create directories
+    file:
+      path: "{{ item }}"
+      state: directory
+    loop:
+      - /opt/app1
+      - /opt/app2
+      - /opt/app3
+  
+  - name: use Jinja 2 to create /opt/app1.txt
+    template: 
+      src: /tmp/message.j2
+      dest: /opt/app1/info.txt
